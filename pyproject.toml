@@ -1,0 +1,25 @@
+[tool.ruff]
+line-length = 130
+target-version = "py313"
+# Исключаем
+exclude = [
+    ".venv",
+    "*/migrations/*",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",   # Ошибки стиля (pycodestyle)
+    "W",   # Предупреждения стиля
+    "F",   # Логические ошибки (Pyflakes: неиспользуемые импорты/переменные)
+    "I",   # Сортировка импортов (isort)
+    "B",   # Потенциальные баги (flake8-bugbear)
+    "UP",  # Современный синтаксис Python 3.13 (pyupgrade)
+]
+ignore = [
+    "E501", # Не ругаться на длинные строки в текстах/промптах, если форматтер не смог разбить
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
